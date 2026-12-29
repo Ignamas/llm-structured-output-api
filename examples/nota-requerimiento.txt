@@ -1,0 +1,7 @@
+El módulo de cobranzas está lento cuando un cliente tiene más de 200 facturas abiertas.
+Hoy la pantalla tarda más de 8 segundos y a veces el navegador se queda colgado.
+Necesitamos que el listado cargue en menos de 2 segundos, con paginado de a 50, y que el filtro por estado no vuelva a pedir todo el lote.
+Si la consulta falla, el usuario tiene que ver un error claro y poder reintentar.
+No tocar el cálculo de intereses: eso ya está cerrado con contabilidad.
+El equipo de Angular puede cambiar la grilla. El servicio lo mantiene backend.
+No sabemos todavía si el índice actual de PostgreSQL alcanza o si hay que armar una vista.

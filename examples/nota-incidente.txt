@@ -1,0 +1,6 @@
+Ayer a la tarde el webhook de despliegue dejó de disparar el CD.
+Los pushes a main siguen llegando a GitHub, pero el servidor no recibe el aviso.
+Nginx responde 200 en /health. El log del receptor muestra timeouts hacia GitHub desde las 16:10.
+Hay que restaurar el despliegue antes de la demo del viernes.
+No reiniciar la base. Si hace falta un cambio de red, avisarle a infraestructura.
+Nadie confirmó todavía si el certificado del receptor venció.
