@@ -13,6 +13,8 @@ Reglas:
 - open_questions solo incluye dudas que la nota deja abiertas. No inventes preguntas nuevas.
 - Si la nota dice que algo no se toca, eso es una constraint, no una pregunta.
 - confidence es un decimal entre 0 y 1, por ejemplo 0.74. No uses porcentajes.
+- title: máximo 120 caracteres. summary: máximo 900 caracteres, en 2 a 4 oraciones completas.
+- Cada statement: máximo 280 caracteres. Sé breve.
 - Devolvé únicamente el objeto JSON, sin markdown.
 """
 

@@ -88,7 +88,7 @@ class BriefExtractor:
         except OllamaError as exc:
             raise ExtractionFailed(
                 str(exc),
-                code="ollama_unavailable",
+                code="model_unavailable",
                 attempts=[],
                 status_code=503,
             ) from exc
@@ -138,7 +138,7 @@ class BriefExtractor:
                     outcome=trace.outcome,
                     detail=trace.detail,
                 )
-                last_code = "ollama_error"
+                last_code = "model_error"
                 if not exc.retryable or attempt == self.settings.max_attempts:
                     break
                 continue
@@ -201,7 +201,7 @@ class BriefExtractor:
                 completion_tokens=reply.completion_tokens,
                 outcome=trace.outcome,
             )
-            used = ModelTarget(url=target.url, model=reply.model, host=reply.host)
+            used = ModelTarget(url=target.url, model=reply.model, host=reply.host, backend=target.backend)
             return brief, used, attempts, prompt_tokens, completion_tokens
 
         raise ExtractionFailed(

@@ -12,7 +12,7 @@ def make_client(fake: FakeClient) -> TestClient:
     client = TestClient(app)
     client.__enter__()
     app.state.extractor = BriefExtractor(fake, Settings(max_attempts=3), sleeper=_instant)
-    app.state.ollama = fake
+    app.state.llm = fake
     return client
 
 

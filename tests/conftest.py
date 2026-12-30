@@ -31,7 +31,12 @@ VALID_BRIEF = {
 class FakeClient:
     replies: list[str | Exception]
     target: ModelTarget = field(
-        default_factory=lambda: ModelTarget(url="http://ollama.test", model="qwen2.5:7b", host="primario")
+        default_factory=lambda: ModelTarget(
+            url="http://model.test",
+            model="qwen2.5:7b",
+            host="primario",
+            backend="openai",
+        )
     )
     calls: int = 0
 

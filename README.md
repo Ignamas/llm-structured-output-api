@@ -24,7 +24,7 @@ El dominio del demo es un brief técnico: título, resumen, prioridad, sistemas,
 Consola web  →  POST /v1/briefs
                     │
                     ├─ valida la entrada
-                    ├─ resuelve Ollama (URL primaria, después respaldo)
+                    ├─ resuelve el modelo (ik_llama.cpp u Ollama)
                     ├─ llama al modelo con el schema
                     ├─ extrae JSON y valida TechnicalBrief
                     ├─ reintenta hasta MAX_ATTEMPTS
@@ -41,12 +41,12 @@ La consola en `/` sirve para mostrar el flujo. El contrato vive en la API, no en
 - **Reintento con causa.** El segundo intento recibe los errores de validación, no un “probá de nuevo” genérico.
 - **Falla cerrada.** Tres respuestas inválidas terminan en error. El cliente no recibe un brief a medias.
 - **Observabilidad mínima y útil.** `/metrics` expone pedidos, éxitos, fallos, reintentos, p50, p95 y tokens. `/v1/traces` muestra los últimos request id. Los logs salen en JSON por stdout.
-- **Modelo local.** El demo usa Ollama. No hace falta una API key de un proveedor cloud para correrlo.
+- **Modelo local.** El demo habla con ik_llama.cpp por la API compatible con OpenAI. Si esa API no está, prueba Ollama. No hace falta una API key de un proveedor cloud.
 
 ## Requisitos
 
 - Python 3.11 o superior
-- [Ollama](https://ollama.com/) con un modelo de chat, por ejemplo `qwen2.5:7b`
+- Un servidor local de modelo: [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) o [Ollama](https://ollama.com/)
 - Docker, si preferís levantar solo la API en contenedor
 
 ## Cómo correrlo
@@ -71,7 +71,7 @@ pip install -e ".[dev]"
 cp .env.example .env
 ```
 
-Editá `.env` con la URL de tu Ollama. Después:
+Editá `.env` con la URL del servidor de modelo. En ik_llama.cpp, `OLLAMA_MODEL` puede ser la ruta del GGUF; si no coincide, la API usa el modelo cargado. Después:
 
 ```bash
 uvicorn app.main:app --reload --port 8080
@@ -85,13 +85,13 @@ Con Docker:
 docker compose up --build
 ```
 
-Si Ollama corre en la misma máquina, dentro del contenedor la URL suele ser `http://host.docker.internal:11434`.
+Si el servidor de modelo corre en la misma máquina, dentro del contenedor la URL suele ser `http://host.docker.internal:11434`.
 
 ## Endpoints
 
 | Método | Ruta | Qué hace |
 | --- | --- | --- |
-| `GET` | `/health` | Indica si algún Ollama configurado responde |
+| `GET` | `/health` | Indica si el servidor de modelo configurado responde |
 | `GET` | `/metrics` | Contadores, latencia p50/p95 y tokens |
 | `GET` | `/v1/traces` | Últimos pedidos, sin guardar el texto de origen |
 | `GET` | `/v1/schema` | Schema que tiene que cumplir el brief |
@@ -156,7 +156,7 @@ Si el modelo no cierra el contrato:
 pytest
 ```
 
-Los tests no llaman a Ollama. Cubren el parseo del JSON, la normalización de `confidence`, el reintento por schema inválido, el reintento por error de red y el rechazo de una entrada corta.
+Los tests no llaman al modelo. Cubren el parseo del JSON, la lectura de la respuesta compatible con OpenAI, la normalización de `confidence`, el reintento por schema inválido, el reintento por error de red y el rechazo de una entrada corta.
 
 ## Qué mirar en una demo
 

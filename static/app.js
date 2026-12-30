@@ -28,13 +28,15 @@ async function loadHealth() {
   try {
     const response = await fetch("/health");
     const body = await response.json();
-    if (body.ollama?.reachable) {
-      const host = body.ollama.hosts.find((item) => item.reachable);
+    const report = body.model || body.ollama;
+    if (report?.reachable) {
+      const host = report.hosts.find((item) => item.reachable);
+      const backend = host.backend === "openai" ? "ik_llama.cpp" : host.backend || "modelo";
       healthEl.dataset.state = "ok";
-      healthEl.textContent = `Ollama disponible en ${host.host}`;
+      healthEl.textContent = `${backend} disponible en ${host.host}`;
     } else {
       healthEl.dataset.state = "bad";
-      healthEl.textContent = "Ollama no responde";
+      healthEl.textContent = "El modelo no responde";
     }
   } catch {
     healthEl.dataset.state = "bad";

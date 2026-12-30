@@ -45,7 +45,7 @@ class TechnicalBrief(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     title: str = Field(min_length=3, max_length=120)
-    summary: str = Field(min_length=12, max_length=600)
+    summary: str = Field(min_length=12, max_length=900)
     priority: Priority
     systems: list[str] = Field(default_factory=list, max_length=8)
     requirements: list[Requirement] = Field(min_length=1, max_length=12)
@@ -122,8 +122,8 @@ BRIEF_JSON_SCHEMA: dict = {
         "confidence",
     ],
     "properties": {
-        "title": {"type": "string"},
-        "summary": {"type": "string"},
+        "title": {"type": "string", "minLength": 3, "maxLength": 120},
+        "summary": {"type": "string", "minLength": 12, "maxLength": 900},
         "priority": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
         "systems": {"type": "array", "items": {"type": "string"}},
         "requirements": {
@@ -133,8 +133,8 @@ BRIEF_JSON_SCHEMA: dict = {
                 "additionalProperties": False,
                 "required": ["id", "statement", "kind"],
                 "properties": {
-                    "id": {"type": "string"},
-                    "statement": {"type": "string"},
+                    "id": {"type": "string", "minLength": 1, "maxLength": 12},
+                    "statement": {"type": "string", "minLength": 8, "maxLength": 280},
                     "kind": {
                         "type": "string",
                         "enum": ["functional", "non_functional", "constraint"],
@@ -149,7 +149,7 @@ BRIEF_JSON_SCHEMA: dict = {
                 "additionalProperties": False,
                 "required": ["statement", "severity"],
                 "properties": {
-                    "statement": {"type": "string"},
+                    "statement": {"type": "string", "minLength": 8, "maxLength": 280},
                     "severity": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
                 },
             },

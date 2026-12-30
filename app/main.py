@@ -12,7 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from app.config import settings
 from app.extractor import BriefExtractor, ExtractionFailed
 from app.observability import Timer, configure_logging, log_event, metrics
-from app.ollama import OllamaClient
+from app.llm import LlmClient
 from app.schemas import BRIEF_JSON_SCHEMA, BriefMeta, BriefRequest, BriefResponse
 
 configure_logging()
@@ -25,8 +25,8 @@ EXAMPLES = ROOT / "examples"
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    client = OllamaClient(settings)
-    app.state.ollama = client
+    client = LlmClient(settings)
+    app.state.llm = client
     app.state.extractor = BriefExtractor(client, settings)
     yield
     await client.aclose()
@@ -68,9 +68,12 @@ async def index() -> FileResponse:
 
 @app.get("/health")
 async def health(request: Request) -> JSONResponse:
-    report = await request.app.state.ollama.health()
+    report = await request.app.state.llm.health()
     status = 200 if report["reachable"] else 503
-    return JSONResponse({"status": "ok" if report["reachable"] else "degraded", "ollama": report}, status_code=status)
+    return JSONResponse(
+        {"status": "ok" if report["reachable"] else "degraded", "model": report, "ollama": report},
+        status_code=status,
+    )
 
 
 @app.get("/metrics")
