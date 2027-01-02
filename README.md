@@ -171,7 +171,6 @@ Los tests no llaman al modelo. Cubren el parseo del JSON, la lectura de la respu
 3. Abrir `/metrics` y `/v1/traces`.
 4. Contar que un JSON inválido no se entrega: se reintenta o se rechaza.
 
-
 ## Límites conocidos
 
 - Las métricas viven en memoria. Al reiniciar el proceso, vuelven a cero.
