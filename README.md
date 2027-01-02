@@ -87,6 +87,10 @@ docker compose up --build
 
 Si el servidor de modelo corre en la misma máquina, dentro del contenedor la URL suele ser `http://host.docker.internal:11434`.
 
+## Publicarlo en internet
+
+[deploy/README.md](deploy/README.md) explica cómo instalar la API como servicio en Debian y exponerla con Cloudflare Tunnel. El modo público agrega API key, límite de pedidos, control de concurrencia y procesamiento en segundo plano para respuestas largas.
+
 ## Endpoints
 
 | Método | Ruta | Qué hace |
@@ -96,6 +100,8 @@ Si el servidor de modelo corre en la misma máquina, dentro del contenedor la UR
 | `GET` | `/v1/traces` | Últimos pedidos, sin guardar el texto de origen |
 | `GET` | `/v1/schema` | Schema que tiene que cumplir el brief |
 | `POST` | `/v1/briefs` | Extrae y valida el brief |
+| `POST` | `/v1/jobs` | Inicia la misma extracción en segundo plano |
+| `GET` | `/v1/jobs/{job_id}` | Estado y resultado de ese trabajo |
 | `GET` | `/docs` | OpenAPI |
 
 Ejemplo:
@@ -156,7 +162,7 @@ Si el modelo no cierra el contrato:
 pytest
 ```
 
-Los tests no llaman al modelo. Cubren el parseo del JSON, la lectura de la respuesta compatible con OpenAI, la normalización de `confidence`, el reintento por schema inválido, el reintento por error de red y el rechazo de una entrada corta.
+Los tests no llaman al modelo. Cubren el parseo del JSON, la lectura de la respuesta compatible con OpenAI, la normalización de `confidence`, el reintento por schema inválido, el reintento por error de red el rechazo de una entrada corta y las protecciones del modo público.
 
 ## Qué mirar en una demo
 
@@ -171,7 +177,8 @@ Los tests no llaman al modelo. Cubren el parseo del JSON, la lectura de la respu
 - Las métricas viven en memoria. Al reiniciar el proceso, vuelven a cero.
 - La defensa contra inyección de prompt es una instrucción, no un clasificador aparte.
 - La calidad del brief depende del modelo local. Un modelo chico puede necesitar el reintento más seguido.
-- No hay autenticación: es una API de portfolio para correr en local o en una red de confianza.
+- Por defecto no hay autenticación. Para exponerla en internet hay que activar `PUBLIC_MODE`, como explica [deploy/README.md](deploy/README.md).
+- El modo público usa una sola clave compartida. No hay usuarios ni cuotas por persona.
 
 ## Siguiente paso del portfolio
 

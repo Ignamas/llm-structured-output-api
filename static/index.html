@@ -21,7 +21,18 @@
       <p id="health" class="health" role="status">Consultando el modelo…</p>
     </header>
 
-    <main class="layout">
+    <form id="access" class="panel access" hidden>
+      <h2>Acceso</h2>
+      <p>Esta demo pide una clave para consultar el modelo.</p>
+      <label for="api-key">Clave de acceso</label>
+      <input id="api-key" type="password" autocomplete="current-password" required />
+      <div class="actions">
+        <button type="submit" id="access-submit" class="primary">Entrar</button>
+        <p id="access-status" class="status" role="alert"></p>
+      </div>
+    </form>
+
+    <main class="layout" id="workspace">
       <section class="panel input-panel" aria-labelledby="input-title">
         <div class="panel-head">
           <h2 id="input-title">Nota técnica</h2>
@@ -62,7 +73,7 @@
       </section>
     </main>
 
-    <section class="metrics" aria-labelledby="metrics-title">
+    <section class="metrics" id="observability" aria-labelledby="metrics-title">
       <div class="panel-head">
         <h2 id="metrics-title">Observabilidad</h2>
         <p>Ventana de los últimos pedidos de este proceso.</p>

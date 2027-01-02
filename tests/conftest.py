@@ -1,7 +1,16 @@
 from dataclasses import dataclass, field
 
+import pytest
+
+from app.config import settings
 from app.ollama import ModelReply, ModelTarget, OllamaError
 from app.schemas import BRIEF_JSON_SCHEMA
+
+
+@pytest.fixture(autouse=True)
+def local_mode(monkeypatch):
+    """Los tests no dependen del PUBLIC_MODE configurado en el .env de la máquina."""
+    monkeypatch.setattr(settings, "public_mode", False)
 
 
 VALID_BRIEF = {
